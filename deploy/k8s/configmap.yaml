@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: analytics-api-config
+  namespace: ads-analytics
+data:
+  ASPNETCORE_ENVIRONMENT: Production
+  Insights__LiveCacheTtlSeconds: "172800"
+  Insights__DefaultRangeHours: "24"
+  Insights__SeedSampleData: "false"
+  Tenancy__Tenants__0__TenantId: t1
+  Tenancy__Tenants__0__DisplayName: Amazon
+  Tenancy__Tenants__0__Enabled: "true"
+  Tenancy__Tenants__0__RetentionDays: "90"
+  Tenancy__Tenants__1__TenantId: t2
+  Tenancy__Tenants__1__DisplayName: Flipkart
+  Tenancy__Tenants__1__Enabled: "true"
+  Tenancy__Tenants__1__RetentionDays: "30"

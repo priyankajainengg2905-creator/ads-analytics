@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: analytics-api
+  namespace: ads-analytics
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "15"
+    nginx.ingress.kubernetes.io/limit-rps: "200"
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: insights.ads-analytics.internal
+      http:
+        paths:
+          - path: /v1/ad
+            pathType: Prefix
+            backend:
+              service:
+                name: analytics-api
+                port:
+                  number: 80
